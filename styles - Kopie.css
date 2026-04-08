@@ -1,0 +1,321 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at top, rgba(140, 215, 255, 0.22), transparent 35%),
+    linear-gradient(180deg, #071120 0%, #102645 55%, #05070d 100%);
+  color: #f4fbff;
+}
+
+.game-shell {
+  width: min(94vw, 1080px);
+}
+
+.hud {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.hud div {
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+  background: rgba(7, 17, 32, 0.72);
+  backdrop-filter: blur(8px);
+}
+
+.label,
+.value {
+  margin: 0;
+}
+
+.label {
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8fd3ff;
+}
+
+.value {
+  margin-top: 6px;
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.stage-wrap {
+  position: relative;
+}
+
+canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background:
+    radial-gradient(circle at 50% 10%, rgba(255, 255, 255, 0.08), transparent 25%),
+    linear-gradient(180deg, #0a1224 0%, #091a34 100%);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 10px;
+  text-align: center;
+  padding: 24px;
+  border-radius: 24px;
+  background: rgba(3, 7, 14, 0.7);
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.overlay h1,
+.overlay p {
+  margin: 0;
+}
+
+.difficulty-picker {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.difficulty-description {
+  max-width: 440px;
+  color: #c7e9ff;
+}
+
+.ship-picker {
+  width: min(100%, 700px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.ship-card {
+  text-align: left;
+  padding: 16px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(10, 18, 36, 0.78);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.ship-card.active {
+  border-color: rgba(255, 209, 102, 0.55);
+  box-shadow: 0 12px 30px rgba(255, 209, 102, 0.12);
+}
+
+.ship-card h2,
+.ship-card p {
+  margin: 0;
+}
+
+.ship-card h2 {
+  font-size: 1.05rem;
+}
+
+.ship-cost,
+.ship-stats,
+.ship-status {
+  margin-top: 8px;
+  color: #c7e9ff;
+  font-size: 0.92rem;
+}
+
+.ship-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.upgrade-picker {
+  width: min(100%, 760px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.upgrade-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 8px;
+  min-height: 160px;
+  padding: 18px;
+  border-radius: 20px;
+  border: 1px solid rgba(157, 242, 178, 0.35);
+  background: linear-gradient(180deg, rgba(14, 34, 30, 0.96), rgba(10, 18, 36, 0.92));
+  color: #eff9ff;
+}
+
+.upgrade-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(157, 242, 178, 0.14);
+}
+
+.upgrade-common {
+  border-color: rgba(157, 242, 178, 0.35);
+}
+
+.upgrade-rare {
+  border-color: rgba(112, 185, 255, 0.55);
+  background: linear-gradient(180deg, rgba(8, 28, 46, 0.98), rgba(10, 18, 36, 0.94));
+  box-shadow: 0 16px 34px rgba(79, 160, 255, 0.14);
+}
+
+.upgrade-epic {
+  border-color: rgba(255, 196, 106, 0.7);
+  background: linear-gradient(180deg, rgba(54, 27, 8, 0.98), rgba(28, 18, 9, 0.94));
+  box-shadow: 0 18px 36px rgba(255, 174, 71, 0.2);
+}
+
+.upgrade-rarity {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.upgrade-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.upgrade-rare .upgrade-rarity {
+  background: rgba(112, 185, 255, 0.18);
+  color: #9ed2ff;
+}
+
+.upgrade-epic .upgrade-rarity {
+  background: rgba(255, 196, 106, 0.18);
+  color: #ffd48a;
+}
+
+.upgrade-special {
+  border-color: rgba(255, 124, 124, 0.58);
+  box-shadow: 0 18px 34px rgba(255, 110, 110, 0.14);
+}
+
+.upgrade-special-tag {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(255, 122, 90, 0.2);
+  color: #ffd3c6;
+}
+
+.upgrade-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #b8ffd0;
+}
+
+.upgrade-rare .upgrade-title {
+  color: #c7e4ff;
+}
+
+.upgrade-epic .upgrade-title {
+  color: #ffe0a1;
+}
+
+.upgrade-text {
+  color: #d6f5e1;
+  line-height: 1.4;
+}
+
+.upgrade-rare .upgrade-text {
+  color: #d9ecff;
+}
+
+.upgrade-epic .upgrade-text {
+  color: #ffedd1;
+}
+
+button {
+  margin-top: 8px;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ffd166, #ff8a5b);
+  color: #091220;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 140ms ease, box-shadow 140ms ease, opacity 140ms ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+.difficulty-button {
+  min-width: 120px;
+  background: rgba(143, 211, 255, 0.12);
+  color: #eff9ff;
+  border: 1px solid rgba(143, 211, 255, 0.35);
+}
+
+.difficulty-button.active {
+  background: linear-gradient(135deg, #8fd3ff, #ffd166);
+  color: #091220;
+  box-shadow: 0 10px 28px rgba(143, 211, 255, 0.2);
+}
+
+.secondary-button {
+  background: rgba(143, 211, 255, 0.12);
+  color: #eff9ff;
+  border: 1px solid rgba(143, 211, 255, 0.35);
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@media (max-width: 640px) {
+  .hud {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ship-picker {
+    grid-template-columns: 1fr;
+  }
+
+  .upgrade-picker {
+    grid-template-columns: 1fr;
+  }
+
+  .value {
+    font-size: 1.35rem;
+  }
+}

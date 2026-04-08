@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sternenflug</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game-shell">
+    <section class="hud">
+      <div>
+        <p class="label">Punkte</p>
+        <p id="score" class="value">0</p>
+      </div>
+      <div>
+        <p class="label">Beste Runde</p>
+        <p id="best-score" class="value">0</p>
+      </div>
+      <div>
+        <p class="label">Leben</p>
+        <p id="lives" class="value">3</p>
+      </div>
+      <div>
+        <p class="label">Modus</p>
+        <p id="difficulty-label" class="value">Normal</p>
+      </div>
+      <div>
+        <p class="label">Sterne</p>
+        <p id="currency" class="value">0</p>
+      </div>
+      <div>
+        <p class="label">Schiff</p>
+        <p id="ship-label" class="value">Allrounder</p>
+      </div>
+      <div>
+        <p class="label">Level</p>
+        <p id="level" class="value">1</p>
+      </div>
+      <div>
+        <p class="label">EXP</p>
+        <p id="exp" class="value">0 / 20</p>
+      </div>
+    </section>
+
+    <section class="stage-wrap">
+      <canvas id="game" width="960" height="600" aria-label="Spielbereich"></canvas>
+      <div id="overlay" class="overlay">
+        <h1>Sternenflug</h1>
+        <p>Sammle Sterne und schiesse Asteroiden weg.</p>
+        <p>Der Run laeuft endlos weiter, bis deine Leben aufgebraucht sind.</p>
+        <p>Steuerung: Pfeiltasten oder A / D, Schiessen mit Leertaste</p>
+        <div class="difficulty-picker" role="group" aria-label="Schwierigkeitsgrad">
+          <button class="difficulty-button active" type="button" data-difficulty="easy">Leicht</button>
+          <button class="difficulty-button" type="button" data-difficulty="normal">Normal</button>
+          <button class="difficulty-button" type="button" data-difficulty="hard">Schwer</button>
+        </div>
+        <p id="difficulty-description" class="difficulty-description">Entspanntes Tempo mit mehr Reaktionszeit.</p>
+        <button id="start-button" type="button">Spiel starten</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
